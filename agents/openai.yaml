@@ -1,0 +1,5 @@
+interface:
+  display_name: "StylishWeb Builder"
+  short_description: "Build stylish, verified websites"
+  brand_color: "#C1FF00"
+  default_prompt: "Use $stylishweb-builder-skill to build a polished personal website from my brief and verify it across desktop and mobile."
