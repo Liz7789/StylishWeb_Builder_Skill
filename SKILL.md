@@ -101,6 +101,23 @@ Tailwind 与布局：
 - 如果项目根目录已有 `DESIGN.md`，把它当作最高优先级设计源；本 Skill 只补充实现和 QA 约束。
 - 需要生成全新品牌时，只借鉴结构化设计语言，不直接复刻某个商业品牌。
 
+## 平台文档源
+
+通用网站默认不需要平台 MCP。只有当任务涉及 Apple 生态时，才使用 Apple 官方文档检索源。
+
+适合启用 [kimsungwhee/apple-docs-mcp](https://github.com/kimsungwhee/apple-docs-mcp) 的场景：
+
+- 为 iOS、iPadOS、macOS、watchOS、tvOS、visionOS 应用做官网、下载页、App Store 支持页或技术文档页。
+- 网站需要准确描述 SwiftUI、UIKit、AppKit、Foundation、Metal、ARKit、Vision、Core ML 等 Apple API。
+- 需要查 Apple 平台兼容性、废弃 API、新 SDK、WWDC session、Swift/Objective-C 示例。
+- 做 SwiftUI/macOS/iOS companion app 的 Web 落地页，需要确保技术表述和平台限制准确。
+
+使用规则：
+
+- 只在 Apple 平台开发问题上依赖它；普通 React/Next/Vite/Tailwind 网站问题仍使用项目文档、官方 Web 文档和本 Skill 规则。
+- 检索到的 Apple API 信息用于技术准确性，不用于复制 Apple 品牌资产、文案、图标或商业外观。
+- “解决 90% 日常开发软件问题”只适合理解为 Apple API/SDK 查询覆盖面较高；不能替代调试、架构设计、跨浏览器 QA、后端、部署或产品设计判断。
+
 ## 快速信息采集
 
 只有在无法合理推进时才追问。优先使用以下默认值：
@@ -401,6 +418,7 @@ Impeccable-style audit：
 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 4.7k | GSAP 官方 AI skills，适合复杂时间线、ScrollTrigger、React cleanup 和性能规范 |
 | [get-convex/chef](https://github.com/get-convex/chef) | 4.6k | 需要后端能力的 AI app builder 架构 |
 | [srcbookdev/srcbook](https://github.com/srcbookdev/srcbook) | 3.4k | TypeScript-first notebook/app builder 开发体验 |
+| [kimsungwhee/apple-docs-mcp](https://github.com/kimsungwhee/apple-docs-mcp) | 1.3k | Apple Developer Documentation MCP；适合 SwiftUI/UIKit/WWDC/API 兼容性检索 |
 
 高相关 Codex Skill / 模板参考（星标较低，但类型接近）：
 
@@ -443,3 +461,4 @@ Impeccable-style audit：
 - v2.5：补充 `pbakaus/impeccable` 审核思路；加入 critique/audit/polish 分工、20 分质检模型、P0-P3 严重级别和反 AI 设计模式检查。
 - v2.6：补充创意方向选择和可执行验证工具链；加入 Playwright、Lighthouse、axe-core、Storybook、shadcn/ui、Lenis、react-three-fiber 等高星参考项目。
 - v2.7：重命名为 `StylishWeb_Builder_Skill`；强化创意方向决策流程、验证矩阵和工程化拆分建议。
+- v2.8：补充 Apple 平台文档源策略；将 `kimsungwhee/apple-docs-mcp` 作为 Apple 生态条件触发的官方文档检索参考。
