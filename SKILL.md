@@ -101,6 +101,26 @@ Tailwind 与布局：
 - 如果项目根目录已有 `DESIGN.md`，把它当作最高优先级设计源；本 Skill 只补充实现和 QA 约束。
 - 需要生成全新品牌时，只借鉴结构化设计语言，不直接复刻某个商业品牌。
 
+## 个人网站灵感与模板源
+
+当任务是个人网站、作品集、简历页、GitHub 主页延展或 Kenna 类个人品牌站时，可以用这些 GitHub 来源做发现，但不要直接套模板外观。
+
+| 来源 | 适合用途 | 使用边界 |
+|---|---|---|
+| [portfolio-website topic](https://github.com/topics/portfolio-website) | 大量开源个人网站样本，适合看信息架构和区块组合 | 只做模式扫描；优先看近期维护和真实内容质量 |
+| [portfolio-template topic](https://github.com/topics/portfolio-template) | 快速找可改造模板 | 不直接复制视觉；检查维护状态、依赖和许可证 |
+| [html-resume topic](https://github.com/topics/html-resume) | HTML 简历/CV 页面和打印版简历结构 | 适合 resume 子页，不适合替代完整个人网站 |
+| [awesome-github-profile-readme](https://github.com/abhisheknaiidu/awesome-github-profile-readme) | GitHub 主页装修、个人身份表达、徽章/社交入口灵感 | 适合补充个人品牌，不要把 README 组件生硬搬到网站 |
+
+使用流程：
+
+1. 先确定个人定位：开发者、设计师、研究者、创作者、创始人、顾问或复合身份。
+2. 从 topic 或合集里挑 3-5 个结构参考，只提炼导航、区块顺序、项目呈现方式、联系方式。
+3. 从 `awesome-github-profile-readme` 提炼“个人身份信号”，例如技术栈、社交入口、开源贡献、动态状态。
+4. 如果需要简历页，用 `html-resume` 参考打印友好结构；主网站仍按品牌叙事和项目案例设计。
+5. 跳过低星、久未维护或质量不明的合集；优先选高星、近期维护、许可证清晰、内容真实的项目。
+6. 最终必须重新生成视觉系统和内容结构，避免模板化。
+
 ## 平台文档源
 
 通用网站默认不需要平台 MCP。只有当任务涉及 Apple 生态时，才使用 Apple 官方文档检索源。
@@ -383,6 +403,7 @@ Implementation rules:
 ├── references/
 │   ├── creative-direction.md
 │   ├── design-sources.md
+│   ├── personal-website-sources.md
 │   ├── motion-gsap-webgl.md
 │   ├── qa-audit.md
 │   ├── visual-feedback-agentation.md
@@ -396,6 +417,7 @@ Implementation rules:
 - `SKILL.md` 保留 80% 高频路径：何时用、先读项目、设计源优先级、实现流程、交付门槛。
 - `references/creative-direction.md` 放审美方向、行业风格、字体/素材选择。
 - `references/design-sources.md` 放 `DESIGN.md`、awesome-design-md、版权边界。
+- `references/personal-website-sources.md` 放个人网站、作品集、简历和 GitHub profile 灵感源。
 - `references/motion-gsap-webgl.md` 放 GSAP、Three.js、Lenis、WebGL 性能细节。
 - `references/qa-audit.md` 放 Impeccable audit、Playwright、Lighthouse、axe-core、截图检查。
 - `references/visual-feedback-agentation.md` 放 Agentation MCP、项目 toolbar、开发期挂载和反馈处理流程。
@@ -437,20 +459,27 @@ Implementation rules:
 | [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) | 30.9k | React 中组织 Three.js 场景、相机、材质和渲染循环 |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 30.3k | 设计审核、反 AI 味、a11y/性能/响应式/theming 质检和 polish 命令体系 |
 | [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse) | 30.2k | 性能、SEO、a11y 和 best practices 自动审计 |
+| [abhisheknaiidu/awesome-github-profile-readme](https://github.com/abhisheknaiidu/awesome-github-profile-readme) | 30.1k | GitHub profile README 灵感，适合个人品牌信号和社交入口设计 |
 | [firecrawl/open-lovable](https://github.com/firecrawl/open-lovable) | 26.5k | URL 复刻为现代 React app 的端到端流程 |
 | [onlook-dev/onlook](https://github.com/onlook-dev/onlook) | 25.8k | React 可视化编辑、AI 辅助设计修改 |
 | [lucide-icons/lucide](https://github.com/lucide-icons/lucide) | 22.8k | 一致的开源图标体系 |
 | [dyad-sh/dyad](https://github.com/dyad-sh/dyad) | 20.4k | 本地开源 AI app builder 的项目组织和迭代体验 |
 | [stackblitz-labs/bolt.diy](https://github.com/stackblitz-labs/bolt.diy) | 19.4k | Prompt-run-edit-deploy 一体化 Web app 生成体验 |
 | [radix-ui/primitives](https://github.com/radix-ui/primitives) | 18.9k | 可访问 React primitive，可用于菜单、弹层、选择器等交互 |
+| [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io) | 17.0k | 学术/研究者个人主页信息架构和 GitHub Pages 模板 |
 | [emilwallner/Screenshot-to-code](https://github.com/emilwallner/Screenshot-to-code) | 16.5k | 经典设计稿转静态网站方法论 |
+| [alshedivat/al-folio](https://github.com/alshedivat/al-folio) | 15.7k | 学术作品集、论文、项目、博客型个人网站结构 |
 | [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) | 15.5k | AI coding agent 复刻网站模板与提示词结构 |
 | [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) | 13.9k | 高质量平滑滚动体验，适合谨慎用于 scrollytelling |
-| [Nutlope/llamacoder](https://github.com/Nutlope/llamacoder) | 6.9k | Artifacts 风格的即时 React 生成体验 |
+| [codewithsadee/vcard-personal-portfolio](https://github.com/codewithsadee/vcard-personal-portfolio) | 7.8k | vCard 式个人作品集结构，适合紧凑型个人主页参考 |
 | [dequelabs/axe-core](https://github.com/dequelabs/axe-core) | 7.2k | 自动化 Web UI 无障碍检测引擎 |
+| [Nutlope/llamacoder](https://github.com/Nutlope/llamacoder) | 6.9k | Artifacts 风格的即时 React 生成体验 |
+| [Evavic44/portfolio-ideas](https://github.com/Evavic44/portfolio-ideas) | 6.0k | 作品集创意和区块灵感集合 |
+| [RyanFitzgerald/devportfolio](https://github.com/RyanFitzgerald/devportfolio) | 4.9k | Astro/Tailwind 开发者作品集模板参考 |
 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 4.7k | GSAP 官方 AI skills，适合复杂时间线、ScrollTrigger、React cleanup 和性能规范 |
 | [get-convex/chef](https://github.com/get-convex/chef) | 4.6k | 需要后端能力的 AI app builder 架构 |
 | [srcbookdev/srcbook](https://github.com/srcbookdev/srcbook) | 3.4k | TypeScript-first notebook/app builder 开发体验 |
+| [WebPraktikos/universal-resume](https://github.com/WebPraktikos/universal-resume) | 1.8k | HTML 简历/CV 模板，适合打印友好的 resume 页面 |
 | [kimsungwhee/apple-docs-mcp](https://github.com/kimsungwhee/apple-docs-mcp) | 1.3k | Apple Developer Documentation MCP；适合 SwiftUI/UIKit/WWDC/API 兼容性检索 |
 
 高相关 Codex Skill / 模板参考（星标较低，但类型接近）：
@@ -496,3 +525,4 @@ Implementation rules:
 - v2.7：重命名为 `StylishWeb_Builder_Skill`；强化创意方向决策流程、验证矩阵和工程化拆分建议。
 - v2.8：补充 Apple 平台文档源策略；将 `kimsungwhee/apple-docs-mcp` 作为 Apple 生态条件触发的官方文档检索参考。
 - v2.9：补充 Agentation Visual Feedback；加入可视化评论、元素级设计反馈、MCP 读取、开发期 toolbar 挂载和生产构建隔离规则。
+- v2.10：补充个人网站灵感与模板源；加入 portfolio topic、portfolio-template、html-resume、awesome-github-profile-readme 和高星个人网站模板参考。
