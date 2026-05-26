@@ -338,6 +338,37 @@ Impeccable-style audit：
 | 复杂组件库 | Storybook 记录状态 | 视觉回归 |
 | Awwwards 滚动叙事 | Playwright 滚动截图 | Lighthouse + reduced-motion |
 
+## Agentation Visual Feedback
+
+Use Agentation when the target website project already has the Agentation toolbar installed, or when the user asks for browser-based visual feedback edits.
+
+Agentation has two parts:
+
+- Codex MCP server: `agentation`, commonly configured as `npx -y agentation-mcp server`.
+- Project toolbar package: `agentation`, installed inside the target website project with `npm install agentation`.
+
+Use Agentation for pixel-level and element-level design refinement, especially when the user wants to point at UI elements in the browser, leave visual comments, request spacing/color/typography/layout adjustments, or review responsive behavior.
+
+Workflow:
+
+1. Ensure the `agentation` MCP server is available in Codex.
+2. If the website project does not already include the toolbar, add the `agentation` package to the project and mount it only in development mode.
+3. Start the website dev server.
+4. Ask the user to open the local site, use the Agentation toolbar to select elements, and leave comments.
+5. Read Agentation feedback through the MCP server.
+6. Translate each visual comment into concrete code changes after inspecting the owning component and CSS.
+7. Re-run the site and verify affected states with browser screenshots when possible.
+8. Keep Agentation code development-only and do not ship the toolbar in production builds.
+
+Implementation rules:
+
+- Never intentionally add Agentation to production bundles.
+- Prefer a framework-native dev-only mount point, such as a client-only component in Next.js or a dev-only wrapper in Vite/React.
+- Treat Agentation comments as design review input, not final code instructions.
+- Preserve the site's existing design system, spacing scale, typography tokens, and component patterns unless the feedback explicitly asks to change them.
+- When multiple visual comments conflict, ask the user which direction to prioritize before broad changes.
+- See `references/visual-feedback-agentation.md` when adding Agentation to a project.
+
 ## 工程化整理建议
 
 工程化整理是把一个越来越长的 Skill 拆成可维护、可复用、按需加载的结构。目标不是“文档更多”，而是让 Codex 触发 Skill 时只加载核心流程，遇到具体任务时再读对应参考资料。
@@ -354,6 +385,7 @@ Impeccable-style audit：
 │   ├── design-sources.md
 │   ├── motion-gsap-webgl.md
 │   ├── qa-audit.md
+│   ├── visual-feedback-agentation.md
 │   └── implementation-patterns.md
 └── assets/
     └── starter-template/
@@ -366,6 +398,7 @@ Impeccable-style audit：
 - `references/design-sources.md` 放 `DESIGN.md`、awesome-design-md、版权边界。
 - `references/motion-gsap-webgl.md` 放 GSAP、Three.js、Lenis、WebGL 性能细节。
 - `references/qa-audit.md` 放 Impeccable audit、Playwright、Lighthouse、axe-core、截图检查。
+- `references/visual-feedback-agentation.md` 放 Agentation MCP、项目 toolbar、开发期挂载和反馈处理流程。
 - `assets/starter-template/` 只放真正会复制到项目里的模板；不要放说明性文档。
 - 当 `SKILL.md` 超过约 300-400 行，优先拆 reference，而不是继续塞进主文件。
 
@@ -462,3 +495,4 @@ Impeccable-style audit：
 - v2.6：补充创意方向选择和可执行验证工具链；加入 Playwright、Lighthouse、axe-core、Storybook、shadcn/ui、Lenis、react-three-fiber 等高星参考项目。
 - v2.7：重命名为 `StylishWeb_Builder_Skill`；强化创意方向决策流程、验证矩阵和工程化拆分建议。
 - v2.8：补充 Apple 平台文档源策略；将 `kimsungwhee/apple-docs-mcp` 作为 Apple 生态条件触发的官方文档检索参考。
+- v2.9：补充 Agentation Visual Feedback；加入可视化评论、元素级设计反馈、MCP 读取、开发期 toolbar 挂载和生产构建隔离规则。
